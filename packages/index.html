@@ -112,38 +112,55 @@ body.solo main { width: auto; padding: 0; }
 /* The page switch, top left on every page (Assets, Description, All, Packages), drawn like the superbot app's CLAIM button: a white
    rounded block with a heavy black uppercase label. The page you are on is the white one; the other is the same shape at a
    low white tint, so it reads as a button, not a disabled one. Plain CSS (no theme tokens), so it looks the same on both
-   pages, whose themes differ. Sizes are design-tokens': radius-12, the 44px touch target, spacing 4/16/24. */
+   pages, whose themes differ. Sizes are design-tokens': radius-8, 32px tall (half the old 44px plus room for the label, since
+   2026-12-14, when the assets page took the owner's 50% zoom as its default), the 44px touch target on a touch screen,
+   spacing 8/16/24. */
+
+:root {
+  --site-nav-inset: 16px;
+  --site-nav-height: 32px;
+}
+@media (pointer: coarse) {
+  :root {
+    --site-nav-height: 44px;
+  }
+}
+@media (min-width: 640px) {
+  :root {
+    --site-nav-inset: 24px;
+  }
+}
 
 .site-nav {
   --site-nav-white: #fdfcfd;
   --site-nav-ink: #000000;
   --site-nav-tint: rgb(253 252 253 / 0.14);
   --site-nav-tint-hover: rgb(253 252 253 / 0.24);
-  --site-nav-inset: 16px;
-  --site-nav-height: 44px;
 
   position: absolute;
   top: var(--site-nav-inset);
   left: var(--site-nav-inset);
   z-index: 40;
   display: flex;
-  gap: 8px;
+  gap: 4px;
 }
 @media (min-width: 640px) {
   .site-nav {
-    --site-nav-inset: 24px;
+    gap: 8px;
+  }
+  .site-nav a {
+    padding: 0 14px;
   }
 }
-
 .site-nav a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: var(--site-nav-height);
-  padding: 0 20px;
-  border-radius: 12px;
+  padding: 0 12px;
+  border-radius: 8px;
   font-family: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -167,12 +184,7 @@ body.solo main { width: auto; padding: 0; }
 
 /* The room the switch takes at the top of a page: its inset, its height and a 16px gap. */
 .site-nav-room {
-  padding-top: calc(16px + 44px + 16px);
-}
-@media (min-width: 640px) {
-  .site-nav-room {
-    padding-top: calc(24px + 44px + 16px);
-  }
+  padding-top: calc(var(--site-nav-inset) + var(--site-nav-height) + 16px);
 }
 @media (prefers-reduced-motion: reduce) {
   .site-nav a {
