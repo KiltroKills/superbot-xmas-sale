@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>superbot Xmas: claim Day 1, roll, bonus gift, copy the link (TypeScript)</title>
+<!-- The TypeScript cut of films/claim-flow/index.html (the App films tab's "Gifting V1: claim, roll and gift",
+     public/screens/superbot-xmas-claim-flow.mp4): the same markup and styles, its motion played live by
+     src/ts-films/claim-flow/index.ts on the film's own clock (a 16.8167 s loop, the MP4's length; poster at 11.5 s).
+     It is a composite: its three iframes load the TypeScript cuts of the reward sheet (../reward-sheet-scroll), the prize
+     roll (../gift-open-roll) and the gift box reward (../gift-open-reward) with ?driven=1, and this page drives each
+     through its window.seek. ?land=<prize id> still picks what the roll lands on. The art this page loads itself is
+     ../gift-open-reward's and ../reward-sheet-scroll's, served from films/ (index.assets.json). -->
+<style>@font-face{font-family:InterF;src:url(../gift-open-reward/assets/InterVariable.ttf)format("truetype");font-weight:100 900}html,body{background:#000;margin:0;padding:0;overflow:hidden}#stage{transform-origin:0 0;background:#000;width:1080px;height:1920px;position:absolute;top:0;left:0;overflow:hidden}iframe{background:#000;border:0;display:block}#home{transform-origin:540px 1500px;width:1080px;height:1920px;position:absolute;top:0;left:0}#modal{width:1080px;height:1920px;position:absolute;top:0;left:0;overflow:hidden}#ov{opacity:0;background:#000;position:absolute;inset:0}.film{visibility:hidden;width:1080px;height:1080px;position:absolute;top:420px;left:0;-webkit-mask-image:linear-gradient(#0000 0,#000 70px 960px,#0000 1080px);mask-image:linear-gradient(#0000 0,#000 70px 960px,#0000 1080px)}.film iframe{width:1080px;height:1080px}.stk{text-align:center;color:#fff;white-space:nowrap;text-shadow:-2px -2px #5fcee7,2px 2px #ea43eb,0 1.2px 19px #1a0030e6;width:1080px;font-family:InterF;position:absolute;left:0}#tapTxt{color:#ededf0;opacity:0;font-size:54px;font-weight:700;line-height:1;top:0}.cbtn{opacity:0;width:560px;height:118px;position:absolute;top:0;left:0}.cbtn canvas{width:560px;height:118px;display:block}.bglow{opacity:0;mix-blend-mode:screen;background:radial-gradient(closest-side,#8c50ff8c,#8c50ff00);border-radius:50%;width:600px;height:600px;margin:-300px 0 0 -300px;position:absolute;top:0;left:0}#contTxt{color:#ededf0;opacity:0;font-size:54px;font-weight:700;line-height:1;top:0}#ovIn{transform-origin:540px 960px;position:absolute;inset:0}#rib{transform-origin:50%;opacity:0;height:84px;position:absolute;top:0;left:0}#rib svg{display:block;position:absolute;top:0;left:0;overflow:visible}#ribBand{box-sizing:border-box;white-space:nowrap;background:linear-gradient(#b657ff 0%,#9128ec 48%,#7116cc 100%);border-radius:7px;justify-content:center;align-items:center;height:40px;display:flex;position:absolute;top:30px;left:50px;overflow:hidden;box-shadow:inset 0 2px #ffffff52,inset 0 -3px #30006059,0 5px 12px #00000080}#ribBand span{letter-spacing:.02em;color:#fff;text-shadow:0 2px #3c007099;font:900 28px/1 InterF;position:relative}#ribShine{background:linear-gradient(90deg,#fff0,#ffffff8c,#fff0);width:34px;position:absolute;top:-12px;bottom:-12px;left:0}#ribIcon{transform-origin:50% 92%;filter:drop-shadow(0 4px 8px #0000008c);width:80px;height:85.3px;display:block;position:absolute;top:-4px;left:2px}#scrim{opacity:0;pointer-events:none;background:#000;position:absolute;inset:0}#sheet{visibility:hidden;background:repeating-linear-gradient(135deg,#141415 0 38.4px,#191a1b 38.4px 76.8px);border-radius:44px 44px 0 0;width:1080px;height:700px;position:absolute;top:0;left:0;box-shadow:inset 0 1.5px #ffffff24,0 -24px 70px #000000b3}#sheet .grab{background:#b9b8ba;border-radius:5px;width:64px;height:9px;position:absolute;top:18px;left:508px}#shX{background:#24242a;border-radius:50%;justify-content:center;align-items:center;width:76px;height:76px;display:flex;position:absolute;top:34px;left:944px;box-shadow:inset 0 0 0 1.5px #fff3,0 4px 12px #00000080}#shTitle{color:#fff;letter-spacing:-.01em;justify-content:center;align-items:center;gap:18px;width:1080px;height:96px;font:800 54px/1 InterF;display:flex;position:absolute;top:92px;left:0}#shTitle img{filter:drop-shadow(0 6px 14px #0009);width:110px;height:96px;display:block}#shSub{text-align:center;color:#c8c8ce;width:1080px;font:600 40px/1.2 InterF;position:absolute;top:196px;left:0}#shLink{width:936px;height:110px;position:absolute;top:280px;left:72px}#shLink>svg{display:block;position:absolute;top:0;left:0;overflow:visible}#shLinkTxt{color:#fff;letter-spacing:-.005em;white-space:nowrap;justify-content:center;align-items:center;gap:18px;width:936px;height:110px;font:800 44px/1 InterF;display:flex;position:absolute;top:0;left:0}.sbtn{box-sizing:border-box;letter-spacing:.01em;white-space:nowrap;border-radius:20px;justify-content:center;align-items:center;gap:14px;width:450px;height:104px;font:800 39px/1 InterF;display:flex;position:absolute;top:420px}#shCopy{color:#111;background:#fff;left:72px}#shShare{color:#fff;border:2.7px solid #fff;left:558px}#ring{box-sizing:border-box;opacity:0;border:3px solid #fff;border-radius:50%;width:40px;height:40px;margin:-20px 0 0 -20px;position:absolute;top:0;left:0;box-shadow:0 0 0 1.5px #10101459,inset 0 0 0 1.5px #10101459}</style>
+  <script type="module" crossorigin src="../../assets/ts/claim-flow/index-CBwq7dW9.js"></script>
+  <link rel="modulepreload" crossorigin href="../../assets/modulepreload-polyfill-P2Xu9kJm.js">
+  <link rel="modulepreload" crossorigin href="../../assets/player-5mdH-NlD.js">
+</head>
+<body>
+<div id="stage">
+  <iframe id="home" loading="eager" title="reward sheet"></iframe>
+  <div id="modal">
+  <div id="ov"><div id="ovIn">
+    <div class="film" id="rollF"><iframe id="roll" loading="eager" title="roll"></iframe></div>
+    <div class="film" id="bonusF"><iframe id="bonus" loading="eager" title="bonus"></iframe></div>
+    <div class="stk" id="tapTxt">Tap to open!</div>
+    <div class="bglow" id="claimGlow"></div>
+    <div class="cbtn" id="claimBtn"></div>
+    <div id="rib"><svg height="84" aria-hidden="true"></svg><div id="ribBand"><i id="ribShine"></i><span>BONUS GIFT!</span></div><img id="ribIcon" src="../reward-sheet-scroll/assets/prizes/prizes-icon.png" alt=""></div>
+    <div class="bglow" id="giftGlow"></div>
+    <div class="cbtn" id="giftBtn"></div>
+    <div class="stk" id="contTxt">Tap to Continue!</div>
+  </div></div>
+  <div id="scrim"></div>
+  <div id="sheet">
+    <i class="grab"></i>
+    <div id="shX"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M7 7L23 23M23 7L7 23" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></div>
+    <div id="shTitle"><img src="../gift-open-reward/assets/prize-video-pack-5.png" alt=""><span>Gift +5 Videos</span></div>
+    <div id="shSub">Send this link to a friend.</div>
+    <div id="shLink"><svg width="936" height="110" viewBox="0 0 936 110"><rect id="shDash" x="1.35" y="1.35" width="933.3" height="107.3" rx="20" fill="rgba(0,0,0,.25)" stroke="#FFFFFF" stroke-width="2.7" stroke-dasharray="10.5 5.9"/></svg>
+      <div id="shLinkTxt"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5M14 10a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>superbot.gg/gift/XMAS-7K2Q</span></div></div>
+    <div class="sbtn" id="shCopy"><span id="copyLbl">COPY</span></div>
+    <div class="sbtn" id="shShare">SHARE</div>
+  </div>
+  </div>
+  <div id="ring"></div>
+  <div id="ptr"></div>
+</div>
+</body>
+</html>

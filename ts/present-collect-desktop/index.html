@@ -1,0 +1,54 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>superbot Xmas: collecting a mini present on the superbot desktop app (TypeScript)</title>
+<!-- The TypeScript cut of films/present-collect-desktop/index.html (the App films tab's "Collecting a present, desktop",
+     public/screens/superbot-xmas-present-collect-desktop.mp4): the same markup and styles, its motion played live by
+     src/ts-films/present-collect-desktop/index.ts on the film's own clock (a 3.9 s loop). The art is the film's own,
+     served from films/present-collect-desktop/assets (index.assets.json). -->
+<style>@font-face{font-family:InterV;src:url(assets/fonts/inter-latin-wght.woff2)format("woff2");font-weight:100 900}html,body{background:#0a0a0a;margin:0;padding:0;overflow:hidden}#stage{transform-origin:0 0;color:#fff;background:#0a0a0a;width:1440px;height:900px;font-family:InterV,Helvetica Neue,sans-serif;position:absolute;top:0;left:0;overflow:hidden}#stage *{box-sizing:border-box}#world{transform-origin:0 0;width:1440px;height:900px;position:absolute;top:0;left:0}.abs{position:absolute}.live{background-image:url(assets/live-2x.png);background-repeat:no-repeat;background-size:1440px 900px;position:absolute}svg.ic{fill:none;stroke-linecap:round;stroke-linejoin:round;display:block;position:absolute;overflow:visible}#chip{background:#161618;border-radius:17px;width:184px;height:34px;position:absolute;top:7px;left:901px;box-shadow:inset 0 0 0 1px #242428}.slot{width:34px;height:34px;position:absolute;top:0}.slot img{max-width:none;display:block;position:absolute}#upg{background:#1e1e1e;border-radius:17px;width:110px;height:34px;position:absolute;top:7px;left:1132px;box-shadow:inset 0 0 0 1px #262629}#upg span{color:#fff;letter-spacing:-.005em;font:600 14.5px/34px InterV,sans-serif;position:absolute;top:0;left:36px}#tbGift{transform-origin:50% 95%;width:21.8px;height:25px;display:block;position:absolute;top:11.5px;left:1337px}#thought{color:#a1a1aa;white-space:nowrap;font:400 15px/20px InterV,sans-serif;position:absolute;top:84px;left:428px}#card{background:#1c1c1f;border-radius:16px;width:448px;height:516px;position:absolute;top:114px;left:428px;overflow:hidden;box-shadow:inset 0 0 0 1px #ffffff0d}#pic{width:448px;height:448px;display:block;position:absolute;top:0;left:0}#cap{color:#e4e4e7;width:360px;font:400 14px/20px InterV,sans-serif;position:absolute;top:461px;left:18px}#grid{background:#0b0b0c;border-radius:50%;width:30px;height:30px;position:absolute;top:470px;left:404px}.dot{background:#000000c7;border-radius:50%;position:absolute}#reply{color:#f4f4f5;white-space:nowrap;font:400 16px/24px InterV,sans-serif;position:absolute;top:648px;left:428px}#sticker,#flyer{transform-origin:50%;pointer-events:none;display:block;position:absolute;top:0;left:0}#ptr{opacity:0;transform-origin:2px 2px;filter:drop-shadow(0 2px 3px #00000073);width:20px;height:28px;position:absolute;top:0;left:0}</style>  <script type="module" crossorigin src="../../assets/ts/present-collect-desktop/index-D6yMO6Cu.js"></script>
+  <link rel="modulepreload" crossorigin href="../../assets/modulepreload-polyfill-P2Xu9kJm.js">
+  <link rel="modulepreload" crossorigin href="../../assets/player-5mdH-NlD.js">
+</head>
+<body>
+<div id="stage"><div id="world">
+  <!-- the live capture: sidebar, the top bar's edit icon and "New chat" title, its hairline -->
+  <div class="live" style="left:0;top:0;width:1440px;height:900px"></div>
+  <!-- the empty New chat home and the right half of the top bar are cleared to the canvas, then rebuilt -->
+  <div class="abs" style="left:248px;top:48px;width:1192px;height:852px;background:#0a0a0a"></div>
+  <div class="abs" style="left:600px;top:0;width:840px;height:47px;background:#0a0a0a"></div>
+  <!-- search field, narrowed: the capture's left 334 px and its right 49 px (the ⌘K end) -->
+  <div class="live" style="left:471px;top:6px;width:334px;height:36px;background-position:-619px -6px"></div>
+  <div class="live" style="left:805px;top:6px;width:50px;height:36px;background-position:-1019px -6px"></div>
+  <!-- the palette icon with its blue dot -->
+  <div class="live" style="left:1384px;top:0;width:48px;height:46px;background-position:-1384px 0"></div>
+
+  <div id="chip"></div>
+  <div id="upg">
+    <svg class="ic" style="left:15px;top:10px" width="14" height="14" viewBox="0 0 14 14"><path d="M7 0.6 C7.5 4.6 9.4 6.5 13.4 7 C9.4 7.5 7.5 9.4 7 13.4 C6.5 9.4 4.6 7.5 0.6 7 C4.6 6.5 6.5 4.6 7 0.6 Z" fill="#fff"/></svg>
+    <span>Upgrade</span>
+  </div>
+  <!-- share -->
+  <svg class="ic" style="left:1288px;top:12px" width="22" height="22" viewBox="0 0 22 22" stroke="#e4e4e7" stroke-width="1.7"><path d="M11 2.5 V13.5"/><path d="M7 6.3 L11 2.3 L15 6.3"/><path d="M7.5 9 H5.8 A1.8 1.8 0 0 0 4 10.8 V18.2 A1.8 1.8 0 0 0 5.8 20 H16.2 A1.8 1.8 0 0 0 18 18.2 V10.8 A1.8 1.8 0 0 0 16.2 9 H14.5"/></svg>
+  <img id="tbGift" src="assets/t1-classic.png" alt="">
+
+  <!-- the thread -->
+  <div id="thought">Thought 1s<svg class="ic" style="left:80px;top:5px" width="10" height="10" viewBox="0 0 10 10" stroke="#a1a1aa" stroke-width="1.6"><path d="M3.2 1.2 L7 5 L3.2 8.8"/></svg></div>
+  <div id="card">
+    <img id="pic" src="assets/picture.png" alt="">
+    <div class="dot" style="left:12px;top:12px;width:24px;height:24px;font:700 12px/24px InterV,sans-serif;color:#fff;text-align:center">1</div>
+    <div class="dot" style="left:410px;top:11px;width:26px;height:26px">
+      <svg class="ic" style="left:6px;top:6px" width="14" height="14" viewBox="0 0 14 14" stroke="#fff" stroke-width="1.7"><path d="M7 1.5 V9"/><path d="M3.8 6 L7 9.2 L10.2 6"/><path d="M2.5 12.3 H11.5"/></svg>
+    </div>
+    <div id="cap">A happy golden retriever sitting in a sunlit park, tongue out, looking at the camera</div>
+    <div id="grid"><svg class="ic" style="left:8px;top:8px" width="14" height="14" viewBox="0 0 14 14" stroke="#fff" stroke-width="1.5"><rect x="1" y="1" width="4.6" height="4.6" rx="1"/><rect x="8.4" y="1" width="4.6" height="4.6" rx="1"/><rect x="1" y="8.4" width="4.6" height="4.6" rx="1"/><rect x="8.4" y="8.4" width="4.6" height="4.6" rx="1"/></svg></div>
+  </div>
+  <div id="reply">I went with a golden retriever in a sunny park.</div>
+
+  <!-- the composer, docked at the bottom: the capture's composer and chip row, moved down 316 px -->
+  <div class="live" style="left:410px;top:751px;width:880px;height:100px;background-position:-410px -435px"></div>
+
+  <img id="sticker" src="assets/present-glow.png" alt="">
+  <img id="flyer" src="assets/present-glow.png" alt="">
+  <svg id="ptr" viewBox="0 0 20 28" width="20" height="28" aria-hidden="true"><path d="M2 2 L2 22.2 L6.9 17.6 L10.2 25.2 L13.6 23.8 L10.4 16.4 L17.2 16.2 Z" fill="#0b0b0b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+</div></div>
+</body></html>
